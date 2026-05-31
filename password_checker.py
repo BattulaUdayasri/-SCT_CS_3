@@ -1,0 +1,41 @@
+import re
+
+def check_password_strength(password):
+    strength = 0
+
+    # Length Check
+    if len(password) >= 8:
+        strength += 1
+
+    # Uppercase Check
+    if re.search(r"[A-Z]", password):
+        strength += 1
+
+    # Lowercase Check
+    if re.search(r"[a-z]", password):
+        strength += 1
+
+    # Number Check
+    if re.search(r"[0-9]", password):
+        strength += 1
+
+    # Special Character Check
+    if re.search(r"[!@#$%^&*(),.?\":{}|<>]", password):
+        strength += 1
+
+    # Result
+    if strength == 5:
+        return "Strong Password 💪"
+    elif strength >= 3:
+        return "Medium Password 👍"
+    else:
+        return "Weak Password ❌"
+
+
+# User Input
+password = input("Enter your password: ")
+
+# Check Strength
+result = check_password_strength(password)
+
+print("\nPassword Strength:", result)
